@@ -5,20 +5,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>To Do на Alpine.js</title>
   <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.3.5/dist/alpine.min.js"></script>
+  <style>
+    .completed {
+      text-decoration: line-through;
+    }
+
+    li {
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
-  <div x-data="{ todos: [
-      {id: 1, title: 'купить хлеб', completed: false},
-      {id: 2, title: 'продать айфон', completed: false},
-      {id: 3, title: 'закончить этот курс', completed: false},
-      {id: 4, title: 'перестать быть банальным', completed: false}
-    ] }">
+  <div x-data="todos()">
     <h1>Планы на сегодня:</h1>
     <ul>
       <template x-for="todo in todos" :key="todo.id">
-        <li x-text="todo.title"></li>
+        <li
+          x-text="todo.title"
+          @click="toggleTodo(todo.id)"
+          :class = "{'completed': todo.completed}"
+        ></li>
       </template>
     </ul>
   </div>
+
+  <script>
+    function todos() {
+      return {
+        todos: [
+          { id: 1, title: 'купить хлеб', completed: false },
+          { id: 2, title: 'продать айфон', completed: false },
+          { id: 3, title: 'закончить этот курс', completed: false },
+          { id: 4, title: 'перестать быть банальным', completed: false },
+        ],
+        toggleTodo: function (id) {
+          var todo = this.todos.find((todo) => todo.id == id);
+          todo.completed = !todo.completed;
+        },
+      };
+    }
+  </script>
 </body>
 </html>
