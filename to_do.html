@@ -27,6 +27,11 @@
         ></li>
       </template>
     </ul>
+    <div>
+      <h4>Добавить задачу:</h4>
+      <input type="text" x-model="inputValue" />
+      <button @click="addTodo()">Добавить</button>
+    </div>
   </div>
 
   <script>
@@ -42,6 +47,19 @@
           var todo = this.todos.find((todo) => todo.id == id);
           todo.completed = !todo.completed;
         },
+        inputValue: '',
+        addTodo: function () {
+          if (!this.inputValue) {
+            return;
+          }
+
+          this.todos.push({
+            id: Date.now(),
+            title: this.inputValue,
+            completed: false,
+          });
+          this.inputValue = '';
+        }
       };
     }
   </script>
