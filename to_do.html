@@ -20,11 +20,10 @@
     <h1>Планы на сегодня:</h1>
     <ul>
       <template x-for="todo in todos" :key="todo.id">
-        <li
-          x-text="todo.title"
-          @click="toggleTodo(todo.id)"
-          :class = "{'completed': todo.completed}"
-        ></li>
+        <li :class = "{'completed': todo.completed}">
+          <span @click="toggleTodo(todo.id)" x-text="todo.title"></span>
+          <span @click="deleteTodo(todo.id)">&times;</span>
+        </li>
       </template>
     </ul>
     <div>
@@ -59,7 +58,10 @@
             completed: false,
           });
           this.inputValue = '';
-        }
+        },
+        deleteTodo: function (id) {
+          this.todos = this.todos.filter((todo) => todo.id !== id);
+        },
       };
     }
   </script>
